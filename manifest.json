@@ -1,0 +1,10 @@
+{
+  "id": "dosya",
+  "name": "dosya",
+  "version": "0.1.0",
+  "minAppVersion": "1.6.6",
+  "description": "Sync your vault, share notes as links and keep big attachments off your devices, with dosya.",
+  "author": "dosya",
+  "authorUrl": "https://dosya.dev",
+  "isDesktopOnly": false
+}

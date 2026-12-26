@@ -1,0 +1,29 @@
+{
+  "name": "dosya-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sync your vault, share notes as links and keep big attachments off your devices, with dosya.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "check:bundle": "node build/check-bundle.mjs"
+  },
+  "dependencies": {
+    "dosyadev": "^0.2.0",
+    "picomatch": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/picomatch": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.8.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

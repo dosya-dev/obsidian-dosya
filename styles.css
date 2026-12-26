@@ -1,0 +1,29 @@
+/* dosya for Obsidian */
+.dosya-muted { color: var(--text-muted); }
+.dosya-error { color: var(--text-error); }
+.dosya-warning {
+	border: 1px solid var(--background-modifier-error);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-3);
+	margin-bottom: var(--size-4-4);
+	color: var(--text-error);
+}
+.dosya-view-head { display: flex; align-items: center; justify-content: space-between; gap: var(--size-4-2); }
+.dosya-log-list { list-style: none; padding: 0; margin: 0; font-size: var(--font-ui-small); }
+.dosya-log-list li { display: flex; flex-wrap: wrap; gap: var(--size-4-2); padding: var(--size-2-2) 0; border-bottom: 1px solid var(--background-modifier-border); }
+.dosya-log-time, .dosya-log-detail { color: var(--text-muted); }
+.dosya-log-kind { font-weight: var(--font-semibold); }
+.dosya-log-error .dosya-log-kind { color: var(--text-error); }
+.dosya-log-path { word-break: break-all; }
+.dosya-picker-path { font-weight: var(--font-semibold); word-break: break-all; }
+.dosya-picker-list ul { list-style: none; padding: 0; max-height: 50vh; overflow-y: auto; }
+.dosya-picker-list li { padding: var(--size-2-2) 0; }
+.dosya-shared-list { list-style: none; padding: 0; margin: 0; }
+.dosya-shared-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--size-4-2); padding: var(--size-4-2) 0; border-bottom: 1px solid var(--background-modifier-border); }
+.dosya-shared-name { font-weight: var(--font-semibold); word-break: break-all; }
+.dosya-shared-buttons { display: flex; gap: var(--size-2-3); flex-shrink: 0; }
+.dosya-offload { display: block; }
+.dosya-offload-media { max-width: 100%; display: block; }
+.dosya-offload-list { list-style: none; padding: 0; max-height: 40vh; overflow-y: auto; font-size: var(--font-ui-small); }
+.dosya-offload-list li { display: flex; justify-content: space-between; gap: var(--size-4-2); padding: var(--size-2-1) 0; }
+.dosya-offload-path { word-break: break-all; }
