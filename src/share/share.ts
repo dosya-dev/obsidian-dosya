@@ -31,6 +31,11 @@ export function defaultExpiry(options: ExpiryOption[]): number | null {
 	return (options.find((o) => o.days === 7 && !o.disabled) ?? options.find((o) => !o.disabled) ?? options[0]).days;
 }
 
+/** The choice made so far when it is still open under the new options, else the default one. */
+export function keepExpiry(options: ExpiryOption[], days: number | null): number | null {
+	return options.some((o) => o.days === days && !o.disabled) ? days : defaultExpiry(options);
+}
+
 /** The server needs at least 8 visible characters. Only an empty field means no password: spaces were meant as one. */
 export function passwordProblem(pw: string): string | null {
 	if (pw === "") return null;

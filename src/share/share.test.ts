@@ -5,7 +5,7 @@ import type { ShareLinkInfo } from "../api/types";
 import type { SyncState } from "../sync/state";
 import { t } from "../i18n";
 import {
-	ensureRemote, recordUploaded, resolveOnce, expiryDays, expiryOptions, findLinkForTarget, folderIdByPath, linksForVault, passwordProblem, shareErrorMessage,
+	ensureRemote, recordUploaded, resolveOnce, expiryDays, expiryOptions, findLinkForTarget, folderIdByPath, keepExpiry, linksForVault, passwordProblem, shareErrorMessage,
 	type EnsureDeps,
 } from "./share";
 
@@ -58,6 +58,12 @@ describe("expiryOptions", () => {
 	});
 	it("undefined limits disable nothing", () => {
 		expect(expiryOptions(undefined).every((x) => !x.disabled && x.note === undefined)).toBe(true);
+	});
+	it("a choice made before the limits arrive is kept when the plan allows it", () => {
+		expect(keepExpiry(expiryOptions(FREE), 1)).toBe(1);
+		expect(keepExpiry(expiryOptions({ max_active_links: null, max_expiry_days: null }), null)).toBe(null);
+		expect(keepExpiry(expiryOptions(FREE), 30)).toBe(7);
+		expect(keepExpiry(expiryOptions(FREE), null)).toBe(7);
 	});
 	it("never is sent as 0 days", () => {
 		expect(expiryDays(null)).toBe(0);
