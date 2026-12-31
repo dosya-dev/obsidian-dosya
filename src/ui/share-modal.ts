@@ -1,6 +1,6 @@
 import { Modal, Notice, Setting, type App } from "obsidian";
 import type { ExpiryOption } from "../share/share";
-import { defaultExpiry, resolveOnce, expiryDays, expiryOptions, passwordOption, passwordProblem, shareErrorMessage } from "../share/share";
+import { defaultExpiry, keepExpiry, resolveOnce, expiryDays, expiryOptions, passwordOption, passwordProblem, shareErrorMessage } from "../share/share";
 import type { Me } from "../api/types";
 import { t } from "../i18n";
 
@@ -30,7 +30,7 @@ export class ShareModal extends Modal {
 		// Plan limits decide which expiry choices are open; the modal works with all open until they arrive.
 		void this.host.limits().then((l) => {
 			this.options = expiryOptions(l);
-			this.days = defaultExpiry(this.options);
+			this.days = keepExpiry(this.options, this.days);
 			this.draw();
 		}, () => {});
 	}
